@@ -35,7 +35,7 @@ Five whitespace-separated fields: `minute hour day-of-month month day-of-week`.
 - Days of week are `0`–`7`, with `0` and `7` representing Sunday.
 - When both day-of-month and day-of-week are restricted, a match in **either** may qualify (standard cron OR semantics).
 - A schedule without a future matching minute within two years is rejected.
-- Time calculations use the host's local time zone.
+- Time calculations use the PHP default time zone, which may differ from Windows. Configure `date.timezone` consistently for CLI and scheduled tasks.
 
 Examples:
 

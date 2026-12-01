@@ -2,9 +2,11 @@
 
 ## Supported environment
 
-CMDqat 6.15 targets **Windows**. It uses PHP CLI and SQLite3, Windows Task Scheduler, and platform-specific Windows functionality. PHP 8.4, SQLite 3.53, and database schema v10 are the validated reference environment, not minimum compatibility guarantees.
+CMDqat 6.16 targets **Windows**. It uses PHP CLI and SQLite3, Windows Task Scheduler, and platform-specific Windows functionality. PHP 8.4, SQLite 3.54, and database schema v10 are the validated reference environment, not minimum compatibility guarantees.
 
 Ensure `php.exe` is on `PATH` for the account used to run scheduled tasks. Required PHP components include `SQLite3`; Windows file readiness and other Windows integrations use `FFI`. PowerShell and standard Windows utilities must be available.
+
+Set PHP CLI `date.timezone` to the desired IANA time zone (for example `Europe/Rome`) consistently for interactive and scheduled processes. PHP defaults to UTC if not configured. This affects displayed timestamps and cron calculations; no database conversion is needed.
 
 ## Install
 
@@ -53,7 +55,7 @@ The database is stored alongside the PHP source (`__DIR__`), regardless of the c
 2. Back up `cmdqat.que` and its related SQLite files consistently.
 3. Replace the release files together. Keep the launcher pointing to the correct CRC-named PHP file.
 4. Do **not** run `--f`: it destroys the database and all history.
-5. Confirm the banner reports release 6.15 and DB v10.
+5. Confirm the banner reports release 6.16 and DB v10.
 6. Recheck both Windows tasks; rerun setup only if their configuration needs replacing.
 
 CMDqat does **not** silently migrate an incompatible database schema. Investigate any schema mismatch before starting a worker.

@@ -1,0 +1,25 @@
+CMDqat 6.16 - 01/12/2026
+SORGENTE: CMDqat_2341BB7E.php (CRC32 corpo 2341BB7E)
+SCHEMA SQLITE: v10 INVARIATO. Nessuna migrazione.
+
+NOVITA RISPETTO A 6.15
+- Invocazione esplicita cmd.exe: quoting dedicato per /C e /K.
+- Un argomento dopo /C o /K rappresenta una istruzione shell completa.
+- Argomenti separati: quoting degli spazi e involucro /S.
+- Gli altri eseguibili conservano il quoting VC precedente.
+- Monitor FILE, relay, priorita, schema e CLI invariati.
+
+AGGIORNAMENTO
+- Fermare le attivita quando inattive e salvare il database coerentemente.
+- Sostituire gli otto file; rimuovere i vecchi file con CRC nel nome.
+- Setup non necessario se i task richiamano CMDqat.cmd.
+- Non usare --f. Riabilitare le attivita dopo la sostituzione.
+- Per una nuova installazione serve una password Windows non vuota.
+
+COLLAUDO WINDOWS (da eseguire)
+CMDqat -a cmd.exe /c type C:\Tools\CMDqat\test_ready.txt
+CMDqat -a cmd.exe /d /c "type C:\Tools\CMDqat\test_ready.txt"
+CMDqat -a cmd.exe /c type "C:\Tools\CMDqat\test space.txt"
+CMDqat -a type C:\Tools\CMDqat\test_ready.txt
+CMDqat -a php -v
+Verificare RC e stdout/stderr. Ripetere il test FILE.

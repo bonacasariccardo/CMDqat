@@ -52,4 +52,4 @@
 - [ ] Confirm published source code and release archive match the audited version.
 - [ ] Publish release notes and checksums from the public artifact, not from a private installation archive.
 
-**Review status:** Original software CRCs and PHP syntax verified; preliminary source scan performed. MIT license approved by the author. Distribution rights confirmed by the author; all eight remote software hashes verified. Full Windows integration tests, exhaustive source/security review and final Git history review remain pending.
+**Review status:** Original software CRCs and PHP syntax verified; preliminary source scan performed. MIT license approved by the author. Distribution rights confirmed by the author; all eight remote software hashes verified. Targeted Windows integration tests for 6.16 passed (see TEST_REPORT_6.16.md). Broader integration coverage, exhaustive source/security review and final Git history review remain pending.

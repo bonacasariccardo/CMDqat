@@ -11,7 +11,7 @@
 
 ## Compatibility and schema policy
 
-The release 6.15 baseline uses SQLite schema v10. CMDqat does not automatically migrate incompatible database schemas. Back up existing data and use a compatible release; `--f` is a destructive reset, not a migration. Any future change to this policy requires explicit approval and tests.
+The release 6.16 baseline uses SQLite schema v10. CMDqat does not automatically migrate incompatible database schemas. Back up existing data and use a compatible release; `--f` is a destructive reset, not a migration. Any future change to this policy requires explicit approval and tests.
 
 ## Privacy note
 

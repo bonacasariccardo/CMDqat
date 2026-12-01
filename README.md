@@ -2,11 +2,11 @@
 
 A lightweight, persistent command queue for Windows, implemented in PHP CLI and SQLite.
 
-**Stable reference release:** 6.15 · **Database schema:** v10 · **Platform:** Windows
+**Stable reference release:** 6.16 · **Database schema:** v10 · **Platform:** Windows
 
 CMDqat runs external commands one at a time, persists job status and captured output, and can watch for files before placing a command in the execution queue. It integrates with Windows Task Scheduler for unattended execution.
 
-> **Project status:** Stable reference release 6.15. Distribution rights have been confirmed by the author. Clean Windows integration testing remains pending.
+> **Project status:** Stable reference release 6.16. Distribution rights have been confirmed by the author. Targeted Windows integration tests passed; see [test report](docs/TEST_REPORT_6.16.md).
 
 ## Features
 
@@ -23,7 +23,7 @@ CMDqat runs external commands one at a time, persists job status and captured ou
 ## Requirements
 
 - Windows with Task Scheduler and PowerShell (Windows-only unattended operation).
-- PHP CLI with the `SQLite3` extension; PHP 8.4 is the validated runtime family for release 6.15.
+- PHP CLI with the `SQLite3` extension; PHP 8.4 is the validated runtime family for release 6.16.
 - PHP `FFI` enabled for native Windows file-readiness checking and platform-specific process handling.
 - `php.exe` available via `PATH` to the scheduled-task account.
 - A writable directory for the local `cmdqat.que` SQLite database.

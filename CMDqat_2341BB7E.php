@@ -1,5 +1,5 @@
-<?php // CMDqat ————————————————————————————————————————————————————————————————————————————————— 654281A0@20261125:6.15
-// CMDqat v6.15 - PHP CLI / SQLite3 / task Windows on-demand.
+<?php // CMDqat ————————————————————————————————————————————————————————————————————————————————— 2341BB7E@20261201:6.16
+// CMDqat v6.16 - PHP CLI / SQLite3 / task Windows on-demand.
 // Comandi accodati Windows: IDLE_PRIORITY_CLASS dalla creazione del processo.
 // FILE: cron indipendente, READY confermato al primo minuto utile dopo >=60 s.
 // --z elimina solo job terminali; --f ricrea lo schema solo dopo conferma.
@@ -7,7 +7,7 @@
 declare(strict_types=1);
 
 const cqVersion = 10; // schema SQLite v10: monitor FILE e storia degli stati
-const cqRelease = '6.15';
+const cqRelease = '6.16';
 const cqBuildYear = '2026';
 const cqDbName = 'cmdqat.que';
 const cqTaskName = '\\CMDqatWorker';
@@ -1227,6 +1227,31 @@ function quoteWindowsArg(string $value): string
   return $result . str_repeat('\\', $slashes * 2) . '"';
 }
 
+// cmd.exe interpreta /C e /K con regole proprie, non con il parser VC.
+// Un unico argomento dopo /C o /K e' una istruzione shell gia composta.
+// Argomenti separati: proteggere gli spazi, senza quotare ogni token.
+function cmdRelayArguments(array $args): string
+{ $prefix = [];
+  foreach ($args as $i => $arg)
+  { if (strcasecmp($arg, '/c') !== 0 && strcasecmp($arg, '/k') !== 0)
+    { $prefix[] = $arg;
+      continue;
+    }
+    $tail = array_slice($args, $i + 1);
+    if (!$tail) return implode(' ', array_merge($prefix, [$arg]));
+    $command = count($tail) === 1 ? $tail[0] : implode(' ', array_map(
+      static function(string $token): string
+      { if ($token === '' || (strpbrk($token, " \t") !== false && !str_contains($token, '"')))
+          return '"' . $token . '"';
+        return $token;
+      }, $tail));
+    // /S rimuove la coppia esterna, preservando le virgolette interne.
+    if (!in_array('/s', array_map('strtolower', $prefix), true)) $prefix[] = '/S';
+    return implode(' ', array_merge($prefix, [$arg])) . ' "' . $command . '"';
+  }
+  return implode(' ', $prefix);
+}
+
 // Tutti i comandi Windows, compresi batch CMD/BAT, usano il relay PowerShell.
 // Per i batch il figlio del relay rimane cmd.exe /D /S /C (come in v4.7).
 // Il relay copia i pipe nativi in parallelo, incapsula i bytes grezzi tra
@@ -1241,7 +1266,10 @@ function makeCaptureRelay(array $job, array|string $launch): ?array
     throw new RuntimeException('Relay Windows non disponibile: PowerShell di sistema assente.');
   if (is_array($launch))
   { $file = $launch[0];
-    $arguments = implode(' ', array_map('quoteWindowsArg', array_slice($launch, 1)));
+    $name = strtolower(basename(str_replace('\\', '/', $file)));
+    $arguments = $name === 'cmd.exe' || $name === 'cmd'
+      ? cmdRelayArguments(array_slice($launch, 1))
+      : implode(' ', array_map('quoteWindowsArg', array_slice($launch, 1)));
   }
   else
   { $file = getenv('ComSpec') ?: 'C:\\Windows\\System32\\cmd.exe';

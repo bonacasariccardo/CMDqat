@@ -1,4 +1,4 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-php "%~dp0CMDqat_654281A0.php" %*
+php "%~dp0CMDqat_2341BB7E.php" %*
 exit /b %ERRORLEVEL%
