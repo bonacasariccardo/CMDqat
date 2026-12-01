@@ -11,7 +11,7 @@ Ensure `php.exe` is on `PATH` for the account used to run scheduled tasks. Requi
 1. Extract the official release archive into a dedicated, writable folder such as `C:\Tools\CMDqat` (an **illustrative** location; choose your own).
 2. Open an **elevated** Command Prompt in that directory.
 3. Run `CMDqat_setup.cmd`.
-4. Supply the current Windows account's password when prompted. The standard launcher uses the current account; an alternative account can be specified with the PowerShell installer's `-Account` parameter.
+4. Supply the current Windows account's password when prompted. A non-empty Windows account password is mandatory; the installer rejects empty passwords. The standard launcher uses the current account; an alternative account can be specified with the PowerShell installer's `-Account` parameter.
 5. Confirm that `CMDqatWorker` and `CMDqatMonitor` exist and are enabled.
 6. Run a harmless job, then inspect its exit code and captured output.
 
