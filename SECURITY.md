@@ -2,7 +2,7 @@
 
 ## Supported release
 
-The stable reference release is **6.15**, with SQLite schema v10. This document does not promise a maintenance or response-time SLA. Future supported versions must be declared explicitly in the public repository.
+The stable reference release is **6.16**, with SQLite schema v10. This document does not promise a maintenance or response-time SLA. Future supported versions must be declared explicitly in the public repository.
 
 ## Security boundaries
 

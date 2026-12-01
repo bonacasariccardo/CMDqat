@@ -1,6 +1,6 @@
-# Command-line reference — CMDqat 6.15
+# Command-line reference — CMDqat 6.16
 
-All commands below are invoked as `CMDqat ...` through the Windows launcher. Capitalization of status filters is accepted case-insensitively where the CLI supports it. The command messages in 6.15 are primarily Italian.
+All commands below are invoked as `CMDqat ...` through the Windows launcher. Capitalization of status filters is accepted case-insensitively where the CLI supports it. The command messages in 6.16 are primarily Italian.
 
 ## Add and schedule
 

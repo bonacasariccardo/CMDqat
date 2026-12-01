@@ -2,7 +2,7 @@
 
 ## SQLite schema
 
-Release 6.15 requires **database schema v10**. The application rejects incompatible schema layouts rather than migrating them automatically. Core tables:
+Release 6.16 requires **database schema v10**. The application rejects incompatible schema layouts rather than migrating them automatically. Core tables:
 
 | Table | Purpose |
 | --- | --- |
@@ -17,7 +17,7 @@ Release 6.15 requires **database schema v10**. The application rejects incompati
 | `fileMonitors` | File path, polling, cron, readiness and target queue state |
 | `stateHistory` | State transitions |
 
-SQLite WAL mode is used; protect the database plus any `-wal` and `-shm` sidecar files. Schema version 10 and JSON export format version 4.4 are **different version numbers** and should not be confused with application release 6.15.
+SQLite WAL mode is used; protect the database plus any `-wal` and `-shm` sidecar files. Schema version 10 and JSON export format version 4.4 are **different version numbers** and should not be confused with application release 6.16.
 
 ## Export
 

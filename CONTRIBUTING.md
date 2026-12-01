@@ -13,7 +13,7 @@ Contributions that preserve the project's reliability and simplicity are welcome
 
 ## Development principles
 
-- Preserve the stable 6.15 behavior unless a change is explicitly proposed.
+- Preserve the stable 6.16 behavior unless a change is explicitly proposed.
 - Keep worker ownership atomic and ensure jobs are not run twice due to competing starts.
 - Maintain clear distinctions between operator errors, child-process errors and CMDqat errors.
 - Never auto-correct malformed external commands without an explicit design change.
