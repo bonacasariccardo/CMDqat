@@ -6,7 +6,7 @@ A lightweight, persistent command queue for Windows, implemented in PHP CLI and 
 
 CMDqat runs external commands one at a time, persists job status and captured output, and can watch for files before placing a command in the execution queue. It integrates with Windows Task Scheduler for unattended execution.
 
-> **Project status:** Stable reference release 6.15. Windows integration testing and confirmation of distribution rights are required before public distribution.
+> **Project status:** Stable reference release 6.15. Distribution rights have been confirmed by the author. Clean Windows integration testing remains pending.
 
 ## Features
 
