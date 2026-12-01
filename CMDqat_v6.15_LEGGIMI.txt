@@ -1,0 +1,46 @@
+CMDqat 6.15 - Gestione cron monitor FILE - 25/11/2026
+SORGENTE: CMDqat_654281A0.php (CRC32 corpo 654281A0)
+SCHEMA SQLITE: v10 INVARIATO. Nessuna migrazione.
+
+NOVITA RISPETTO A 6.14
+1. -cron ID legge la cron del monitor FILE, senza modifiche.
+2. -cron ID "*/5 * * * *" aggiorna la cron e ricalcola subito la prossima
+   scadenza. L opzione -cron durante -a:FILE resta invariata.
+3. Gli aggiornamenti richiedono job esistente nello stato FILE, e
+   lastResult diverso da READY_PENDING. In READY la modifica e vietata,
+   errore con exit code 1, dati immutati.
+4. Validazione cron rigorosa a 5 campi prima dell aggiornamento; l eventuale
+   assenza di scadenze future entro due anni viene rilevata senza scritture.
+5. Modifica atomica BEGIN IMMEDIATE: controllo stato e READY, cambio cron,
+   ricalcolo scadenza e traccia file.cron_changed (oldCron/newCron).
+6. Protezione contro gare con il monitor: la verifica programmata non
+   applica risultati se nel frattempo cambia il valore cron o la scadenza.
+7. -i ID mostra configurazione FILE anche per un monitor gia terminato:
+   cron, polling, start-as, ultimo controllo/esito, fase READY e relativa
+   prima rilevazione, prossima scadenza o monitor non attivo.
+8. -ll FILE invariato, per scelta esplicita.
+
+INVARIATO
+- Tutto il resto della CLI, monitor FILE, doppio READY >=60 secondi,
+  worker, priorita Windows IDLE_PRIORITY_CLASS, cattura stdout/stderr.
+- Database v10 esistente: NON usare --f.
+
+INSTALLAZIONE
+- Sostituire quando worker e monitor non sono attivi; salvare copia di cmdqat.que.
+- Aggiornare tutti gli 8 file dell archivio. Setup non necessario se
+  Task Scheduler richiama gia CMDqat.cmd.
+
+COLLAUDI CONSIGLIATI SU WINDOWS
+- cmdqat -cron 27
+- cmdqat -cron 27 "*/10 * * * *"
+- cmdqat -i 27 e cmdqat -d 27
+- Provare su un job READY_PENDING: -cron ID "*/15 * * * *" deve fallire,
+  senza aggiornare cron o prossima scadenza.
+- Provare con un job DONE e con una cron non valida: errore senza modifiche.
+
+TEST IN QUESTO AMBIENTE
+- php -l: sintassi valida, PHP 8.4.
+- Cron: test validi e invalidi superati.
+- Verifica statica delle transazioni e del controllo anti-race eseguita.
+- Test SQLite3 CLI non disponibile qui: manca estensione PHP SQLite3.
+- Test reale su Windows Task Scheduler/FFI da eseguire sul server.

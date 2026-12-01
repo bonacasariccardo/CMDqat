@@ -1,0 +1,49 @@
+# CMDqat local databases and SQLite sidecars
+*.que
+*.que-wal
+*.que-shm
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Operational exports, traces and private configuration
+*export*.json
+*.log
+*.trace
+*.bak
+*.backup
+*.secret
+*.env
+.env.*
+!.env.example
+
+# Local artifacts
+output/
+outputs/
+logs/
+private/
+local/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+
+# IDE/editor
+.vscode/
+.idea/
+
+# Additional SQLite sidecars and release archives
+*.que-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.db-journal
+*.zip

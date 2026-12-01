@@ -1,0 +1,7 @@
+# Preserve release bytes and CRC-based filenames.
+*.php -text
+*.ps1 -text
+*.cmd -text
+*.bat -text
+*.txt -text
+*.md text eol=lf
