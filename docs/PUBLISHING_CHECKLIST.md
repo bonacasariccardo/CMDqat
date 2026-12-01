@@ -4,7 +4,7 @@
 
 ## 1. Rights and licensing
 
-- [ ] Confirm legal authority to publish every source file and all third-party dependencies.
+- [x] Author confirmed rights to distribute CMDqat under MIT (2026-12-01).
 - [x] MIT license approved by the author.
 - [ ] Confirm copyright attribution wording complies with the actual rights holder's preferences and legal obligations.
 - [ ] Check for copied code, bundled third-party binaries, proprietary fonts and external configuration artifacts.
@@ -16,7 +16,7 @@
 - [ ] Check installer scripts for account names and machine-specific assumptions.
 - [ ] Ensure test fixtures, CI configuration and screenshots are entirely synthetic.
 - [ ] Remove personal metadata from images, PDFs, binaries, ZIPs and generated artifacts.
-- [ ] Verify checksums and CRC-named launchers point to the exact published source.
+- [x] All eight software files independently SHA256-verified against the original manifest at initial commit `cb3101dfdea9e87d5760cfcd8fccf46dac861d75`; launchers reference the expected source.
 
 ## 3. Git and release artifacts
 
@@ -52,4 +52,4 @@
 - [ ] Confirm published source code and release archive match the audited version.
 - [ ] Publish release notes and checksums from the public artifact, not from a private installation archive.
 
-**Review status:** Original software CRCs and PHP syntax verified; preliminary source scan performed. MIT license approved by the author. Full Windows integration tests, confirmation of distribution rights and final Git history review remain pending.
+**Review status:** Original software CRCs and PHP syntax verified; preliminary source scan performed. MIT license approved by the author. Distribution rights confirmed by the author; all eight remote software hashes verified. Full Windows integration tests, exhaustive source/security review and final Git history review remain pending.
