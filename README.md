@@ -30,6 +30,10 @@ CMDqat runs external commands one at a time, persists job status and captured ou
 
 See [Installation](docs/INSTALLATION.md) for setup details and permissions.
 
+## Download
+
+[Download the latest release](https://github.com/bonacasariccardo/CMDqat/releases/latest)
+
 ## Quick start
 
 Extract the release files to a dedicated directory and install the two Windows scheduled tasks using an elevated Command Prompt:
